@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import Input from '../../../components/ui/input';
+import Input from '../../../components/ui/Input';
 import Icon from '../../../components/AppIcon';
 
 const LoginForm = ({ onSubmit, isLoading, error }) => {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import AuthenticationWrapper from '../../components/ui/AuthenticationWrapper';
 import Icon from '../../components/AppIcon';
-import Input from '../../components/ui/input';
+import Input from '../../components/ui/Input';
 
 const AdvisorLogin = () => {
   const [formData, setFormData] = useState({

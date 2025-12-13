@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import AuthenticationWrapper from '../../components/ui/AuthenticationWrapper';
-import Input from '../../components/ui/input';
+import Input from '../../components/ui/Input';
 import Icon from '../../components/AppIcon';
 import ErrorMessage from './components/ErrorMessage';
 import CreateAccountLink from './components/CreateAccountLink';
