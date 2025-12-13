@@ -66,7 +66,11 @@
   "scripts": {
     "start": "vite",
     "build": "vite build --sourcemap",
-    "serve": "vite preview"
+    "serve": "vite preview",
+    "mobile:sync": "npx cap sync",
+    "mobile:build": "npm run build && npx cap sync",
+    "mobile:android": "npx cap open android",
+    "mobile:ios": "npx cap open ios"
   },
   "eslintConfig": {
     "extends": [
@@ -95,6 +99,7 @@
     "autoprefixer": "10.4.2",
     "postcss": "8.4.8",
     "tailwindcss": "3.4.6",
+    "typescript": "^5.9.3",
     "vite": "5.0.0",
     "vite-tsconfig-paths": "3.6.0"
   }

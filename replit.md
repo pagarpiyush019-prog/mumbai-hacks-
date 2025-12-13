@@ -56,6 +56,25 @@ src/
 - AI-powered insights (optional Flask backend)
 - Receipt scanning with Tesseract.js
 
+## Mobile App (Capacitor)
+The app is configured with Capacitor for building native Android and iOS apps.
+
+### Mobile Commands
+- `npm run mobile:build` - Build web app and sync with native platforms
+- `npm run mobile:sync` - Sync web assets to native platforms
+- `npm run mobile:android` - Open Android project in Android Studio
+- `npm run mobile:ios` - Open iOS project in Xcode
+
+### Building Mobile Apps
+1. Run `npm run mobile:build` to build and sync
+2. For Android: Open `android/` folder in Android Studio, build APK
+3. For iOS: Open `ios/` folder in Xcode (requires macOS), build IPA
+
+### Capacitor Config
+- Config file: `capacitor.config.ts`
+- App ID: `com.financetracker.app`
+- Web directory: `build/`
+
 ## Deployment
 - Static deployment configured
 - Build output: `build/` directory
