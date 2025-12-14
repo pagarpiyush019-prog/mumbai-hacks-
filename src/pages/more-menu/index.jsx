@@ -1,18 +1,25 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Icon from '../../components/AppIcon';
+import { getUserRole } from '../../utils/roleFilter';
 
 const MoreMenu = () => {
   const navigate = useNavigate();
+  const userRole = getUserRole();
 
-  const menuItems = [
-    { label: 'Paper Trading', path: '/paper-trading', icon: 'PlayCircle', color: 'from-green-500 to-emerald-600', description: 'Practice with virtual money' },
-    { label: 'Investment Quiz', path: '/investment-quiz', icon: 'Brain', color: 'from-purple-500 to-indigo-600', description: 'Test your knowledge' },
-    { label: 'Reports', path: '/reports', icon: 'BarChart', color: 'from-blue-500 to-cyan-600', description: 'View financial reports' },
-    { label: 'Money Tracker', path: '/money-tracker', icon: 'CreditCard', color: 'from-orange-500 to-red-600', description: 'Track all your money' },
-    { label: 'Savings', path: '/savings', icon: 'PiggyBank', color: 'from-pink-500 to-rose-600', description: 'Monitor savings goals' },
-    { label: 'Advisor', path: '/advisor', icon: 'UserCheck', color: 'from-teal-500 to-cyan-600', description: 'Get financial advice' },
+  const allMenuItems = [
+    { label: 'Paper Trading', path: '/paper-trading', icon: 'PlayCircle', color: 'from-green-500 to-emerald-600', description: 'Practice with virtual money', roles: ['normal_user', 'advisor'] },
+    { label: 'Investment Quiz', path: '/investment-quiz', icon: 'Brain', color: 'from-purple-500 to-indigo-600', description: 'Test your knowledge', roles: ['normal_user', 'advisor'] },
+    { label: 'Reports', path: '/reports', icon: 'BarChart', color: 'from-blue-500 to-cyan-600', description: 'View financial reports', roles: ['normal_user', 'advisor'] },
+    { label: 'Money Tracker', path: '/money-tracker', icon: 'CreditCard', color: 'from-orange-500 to-red-600', description: 'Track all your money', roles: ['normal_user', 'advisor'] },
+    { label: 'Savings', path: '/savings', icon: 'PiggyBank', color: 'from-pink-500 to-rose-600', description: 'Monitor savings goals', roles: ['normal_user', 'advisor'] },
+    { label: 'Advisor', path: '/advisor', icon: 'UserCheck', color: 'from-teal-500 to-cyan-600', description: 'Get financial advice', roles: ['normal_user', 'advisor'] },
+    { label: 'Advisor Dashboard', path: '/advisor-dashboard', icon: 'Users', color: 'from-indigo-500 to-violet-600', description: 'Manage clients', roles: ['advisor'] },
   ];
+
+  const menuItems = useMemo(() => {
+    return allMenuItems.filter(item => item.roles.includes(userRole));
+  }, [userRole]);
 
   const accountItems = [
     { label: 'My Profile', path: '/profile', icon: 'User' },
@@ -35,6 +42,11 @@ const MoreMenu = () => {
           <div className="flex-1">
             <h2 className="text-lg font-semibold text-white">Arjun Sharma</h2>
             <p className="text-blue-200 text-sm">arjun.sharma@email.com</p>
+            {userRole === 'advisor' && (
+              <span className="inline-block mt-1 px-2 py-0.5 bg-white/20 rounded text-xs text-white font-medium">
+                Advisor
+              </span>
+            )}
           </div>
           <button 
             onClick={() => navigate('/profile')}

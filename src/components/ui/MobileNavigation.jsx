@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Icon from '../AppIcon';
+import { getUserRole } from '../../utils/roleFilter';
 
 const MobileNavigation = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const userRole = getUserRole();
 
   const mainNavItems = [
     { label: 'Home', path: '/financial-dashboard', icon: 'Home' },
@@ -14,10 +16,17 @@ const MobileNavigation = () => {
     { label: 'More', path: '/more-menu', icon: 'Menu' },
   ];
 
+  const moreMenuPaths = useMemo(() => {
+    const basePaths = ['/reports', '/money-tracker', '/savings', '/advisor', '/paper-trading', '/investment-quiz', '/profile', '/more-menu'];
+    if (userRole === 'advisor') {
+      basePaths.push('/advisor-dashboard');
+    }
+    return basePaths;
+  }, [userRole]);
+
   const isActive = (path) => {
     if (path === '/more-menu') {
-      const morePaths = ['/reports', '/money-tracker', '/savings', '/advisor', '/paper-trading', '/investment-quiz', '/profile'];
-      return morePaths.some(p => location.pathname === p);
+      return moreMenuPaths.includes(location.pathname);
     }
     return location.pathname === path;
   };
