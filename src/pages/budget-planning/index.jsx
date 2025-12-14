@@ -261,13 +261,13 @@ const BudgetPlanning = () => {
   };
 
   return (
-    <div className="pb-20 pt-4 px-4 space-y-4 min-h-screen bg-gray-50">
+    <div className="pb-20 pt-2 px-3 md:pt-4 md:px-4 space-y-3 md:space-y-4 min-h-screen bg-gray-50">
       {/* Page Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-2">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-1 md:mb-2">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">Budget Planning</h1>
-          <p className="text-xs text-gray-500 flex items-center gap-1.5 mt-0.5">
-            <Icon name="GraduationCap" size={12} className="text-indigo-500" />
+          <h1 className="text-lg md:text-xl font-bold text-gray-900">Budget Planning</h1>
+          <p className="text-[10px] md:text-xs text-gray-500 flex items-center gap-1 md:gap-1.5 mt-0.5">
+            <Icon name="GraduationCap" size={10} className="text-indigo-500 md:w-3 md:h-3" />
             <span>Student</span>
             <span className="text-gray-300">•</span>
             <span>November 2025</span>
@@ -276,27 +276,27 @@ const BudgetPlanning = () => {
           </p>
         </div>
         
-        <div className="mt-3 lg:mt-0 flex items-center gap-2">
+        <div className="mt-2 lg:mt-0 flex items-center gap-1.5 md:gap-2">
           <button
             onClick={handleAiRebalance}
             disabled={isLoadingAI}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-violet-700 bg-violet-50 border border-violet-200 rounded-lg hover:bg-violet-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1.5 md:py-2 text-[10px] md:text-xs font-medium text-violet-700 bg-violet-50 border border-violet-200 rounded-lg hover:bg-violet-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <Icon name={isLoadingAI ? "Loader2" : "Sparkles"} size={14} className={isLoadingAI ? "animate-spin" : ""} />
+            <Icon name={isLoadingAI ? "Loader2" : "Sparkles"} size={12} className={isLoadingAI ? "animate-spin" : ""} />
             <span className="hidden sm:inline">AI Budget Plan</span>
           </button>
           <button
             onClick={handleExportData}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-700 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+            className="flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1.5 md:py-2 text-[10px] md:text-xs font-medium text-gray-700 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
           >
-            <Icon name="Download" size={14} />
+            <Icon name="Download" size={12} />
             <span className="hidden sm:inline">Export</span>
           </button>
           <button
             onClick={handleCreateBudget}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors"
+            className="flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1.5 md:py-2 text-[10px] md:text-xs font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors"
           >
-            <Icon name="Plus" size={14} />
+            <Icon name="Plus" size={12} />
             <span>New Budget</span>
           </button>
         </div>
@@ -311,56 +311,56 @@ const BudgetPlanning = () => {
 
       {/* Budget Overview Cards */}
       {budgetOverview && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border border-green-100 shadow-sm">
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-xs font-bold text-green-700 uppercase tracking-wide">Monthly Income</p>
-              <div className="w-8 h-8 rounded-lg bg-green-100 text-green-600 flex items-center justify-center">
-                <Icon name="TrendingUp" size={16} />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4">
+          <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg md:rounded-xl p-3 md:p-4 border border-green-100 shadow-sm">
+            <div className="flex items-center justify-between mb-1.5 md:mb-2">
+              <p className="text-[10px] md:text-xs font-bold text-green-700 uppercase tracking-wide">Monthly Income</p>
+              <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-green-100 text-green-600 flex items-center justify-center">
+                <Icon name="TrendingUp" size={14} className="md:w-4 md:h-4" />
               </div>
             </div>
-            <p className="text-2xl font-bold text-gray-900">₹{(budgetOverview.monthlyIncome / 1000).toFixed(1)}K</p>
-            <span className="text-xs font-medium text-green-600 bg-green-100 px-2 py-0.5 rounded-md mt-2 inline-block">
+            <p className="text-xl md:text-2xl font-bold text-gray-900">₹{(budgetOverview.monthlyIncome / 1000).toFixed(1)}K</p>
+            <span className="text-[10px] md:text-xs font-medium text-green-600 bg-green-100 px-1.5 md:px-2 py-0.5 rounded-md mt-1.5 md:mt-2 inline-block">
               Income Source
             </span>
           </div>
 
-          <div className="bg-gradient-to-br from-red-50 to-rose-50 rounded-xl p-4 border border-red-100 shadow-sm">
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-xs font-bold text-red-700 uppercase tracking-wide">Monthly Expenses</p>
-              <div className="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center">
-                <Icon name="TrendingDown" size={16} />
+          <div className="bg-gradient-to-br from-red-50 to-rose-50 rounded-lg md:rounded-xl p-3 md:p-4 border border-red-100 shadow-sm">
+            <div className="flex items-center justify-between mb-1.5 md:mb-2">
+              <p className="text-[10px] md:text-xs font-bold text-red-700 uppercase tracking-wide">Monthly Expenses</p>
+              <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center">
+                <Icon name="TrendingDown" size={14} className="md:w-4 md:h-4" />
               </div>
             </div>
-            <p className="text-2xl font-bold text-gray-900">₹{(budgetOverview.monthlyExpenses / 1000).toFixed(1)}K</p>
-            <span className="text-xs font-medium text-red-600 bg-red-100 px-2 py-0.5 rounded-md mt-2 inline-block">
+            <p className="text-xl md:text-2xl font-bold text-gray-900">₹{(budgetOverview.monthlyExpenses / 1000).toFixed(1)}K</p>
+            <span className="text-[10px] md:text-xs font-medium text-red-600 bg-red-100 px-1.5 md:px-2 py-0.5 rounded-md mt-1.5 md:mt-2 inline-block">
               {((budgetOverview.monthlyExpenses / budgetOverview.monthlyIncome) * 100).toFixed(0)}% of Income
             </span>
           </div>
 
-          <div className={`bg-gradient-to-br rounded-xl p-4 border shadow-sm ${
+          <div className={`bg-gradient-to-br rounded-lg md:rounded-xl p-3 md:p-4 border shadow-sm ${
             budgetOverview.monthlySavings >= 0
               ? 'from-blue-50 to-indigo-50 border-blue-100'
               : 'from-orange-50 to-red-50 border-orange-100'
           }`}>
-            <div className="flex items-center justify-between mb-2">
-              <p className={`text-xs font-bold uppercase tracking-wide ${
+            <div className="flex items-center justify-between mb-1.5 md:mb-2">
+              <p className={`text-[10px] md:text-xs font-bold uppercase tracking-wide ${
                 budgetOverview.monthlySavings >= 0 ? 'text-blue-700' : 'text-orange-700'
               }`}>Monthly Savings</p>
-              <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+              <div className={`w-7 h-7 md:w-8 md:h-8 rounded-lg flex items-center justify-center ${
                 budgetOverview.monthlySavings >= 0
                   ? 'bg-blue-100 text-blue-600'
                   : 'bg-orange-100 text-orange-600'
               }`}>
-                <Icon name={budgetOverview.monthlySavings >= 0 ? "PiggyBank" : "AlertTriangle"} size={16} />
+                <Icon name={budgetOverview.monthlySavings >= 0 ? "PiggyBank" : "AlertTriangle"} size={14} className="md:w-4 md:h-4" />
               </div>
             </div>
-            <p className={`text-2xl font-bold ${
+            <p className={`text-xl md:text-2xl font-bold ${
               budgetOverview.monthlySavings >= 0 ? 'text-gray-900' : 'text-orange-700'
             }`}>
               ₹{Math.abs(budgetOverview.monthlySavings / 1000).toFixed(1)}K
             </p>
-            <span className={`text-xs font-medium px-2 py-0.5 rounded-md mt-2 inline-block ${
+            <span className={`text-[10px] md:text-xs font-medium px-1.5 md:px-2 py-0.5 rounded-md mt-1.5 md:mt-2 inline-block ${
               budgetOverview.monthlySavings >= 0
                 ? 'text-blue-600 bg-blue-100'
                 : 'text-orange-600 bg-orange-100'
@@ -372,15 +372,15 @@ const BudgetPlanning = () => {
       )}
 
       {/* Two Column Layout: Table + Analytics */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-2.5 md:gap-4">
         {/* Category Budgets Card */}
-        <div className="xl:col-span-2 bg-white rounded-xl border border-gray-100 overflow-hidden">
-          <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Icon name="LayoutGrid" size={16} className="text-gray-400" />
-              <h2 className="text-sm font-semibold text-gray-900">Category Budgets</h2>
+        <div className="xl:col-span-2 bg-white rounded-lg md:rounded-xl border border-gray-100 overflow-hidden">
+          <div className="px-3 md:px-4 py-2 md:py-3 border-b border-gray-100 flex items-center justify-between">
+            <div className="flex items-center gap-1.5 md:gap-2">
+              <Icon name="LayoutGrid" size={14} className="text-gray-400 md:w-4 md:h-4" />
+              <h2 className="text-xs md:text-sm font-semibold text-gray-900">Category Budgets</h2>
             </div>
-            <span className="text-xs text-gray-400">{budgets?.length} categories</span>
+            <span className="text-[10px] md:text-xs text-gray-400">{budgets?.length} categories</span>
           </div>
           
           {/* AI Budget Coach Suggestions */}
@@ -421,11 +421,11 @@ const BudgetPlanning = () => {
         </div>
 
         {/* Budget Analytics Card */}
-        <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-          <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Icon name="PieChart" size={16} className="text-gray-400" />
-              <h2 className="text-sm font-semibold text-gray-900">Analytics</h2>
+        <div className="bg-white rounded-lg md:rounded-xl border border-gray-100 overflow-hidden">
+          <div className="px-3 md:px-4 py-2 md:py-3 border-b border-gray-100 flex items-center justify-between">
+            <div className="flex items-center gap-1.5 md:gap-2">
+              <Icon name="PieChart" size={14} className="text-gray-400 md:w-4 md:h-4" />
+              <h2 className="text-xs md:text-sm font-semibold text-gray-900">Analytics</h2>
             </div>
           </div>
           <BudgetProgressCharts budgets={budgets} compact />
@@ -433,11 +433,11 @@ const BudgetPlanning = () => {
       </div>
 
       {/* Alert Configuration */}
-      <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-        <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Icon name="Bell" size={16} className="text-gray-400" />
-            <h2 className="text-sm font-semibold text-gray-900">Budget Alerts</h2>
+      <div className="bg-white rounded-lg md:rounded-xl border border-gray-100 overflow-hidden">
+        <div className="px-3 md:px-4 py-2 md:py-3 border-b border-gray-100 flex items-center justify-between">
+          <div className="flex items-center gap-1.5 md:gap-2">
+            <Icon name="Bell" size={14} className="text-gray-400 md:w-4 md:h-4" />
+            <h2 className="text-xs md:text-sm font-semibold text-gray-900">Budget Alerts</h2>
           </div>
         </div>
         <AlertConfigurationPanel

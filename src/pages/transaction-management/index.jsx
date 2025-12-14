@@ -87,7 +87,7 @@ const TransactionManagement = () => {
   return (
     <div className="min-h-screen bg-gray-50 pb-20 overflow-x-hidden">
       {/* Header */}
-      <div className="text-white" style={{ backgroundColor: '#9277DC' }}>
+      <div className="bg-gradient-to-r from-purple-600 to-purple-700 text-white">
         <div className="flex items-center justify-between px-4 py-3 pt-safe">
           <button onClick={() => navigate(-1)} className="p-2 hover:bg-white/10 rounded-lg transition-colors flex-shrink-0">
             <Icon name="ArrowLeft" size={20} />
@@ -110,7 +110,7 @@ const TransactionManagement = () => {
             className={`flex-1 py-2 text-sm font-medium transition-all ${
               activeTab === 'All'
                 ? 'text-white border-b-2 border-white'
-                : 'text-white/70'
+                : 'text-purple-200'
             }`}
           >
             All
@@ -120,7 +120,7 @@ const TransactionManagement = () => {
             className={`flex-1 py-2 text-sm font-medium transition-all flex items-center justify-center gap-1 ${
               activeTab === 'Income'
                 ? 'text-white border-b-2 border-white'
-                : 'text-white/70'
+                : 'text-purple-200'
             }`}
           >
             Income 📊
@@ -130,7 +130,7 @@ const TransactionManagement = () => {
             className={`flex-1 py-2 text-sm font-medium transition-all flex items-center justify-center gap-1 ${
               activeTab === 'Expense'
                 ? 'text-white border-b-2 border-white'
-                : 'text-white/70'
+                : 'text-purple-200'
             }`}
           >
             Expense 📦
@@ -212,10 +212,9 @@ const TransactionManagement = () => {
             onClick={() => setActiveSection('Transactions')}
             className={`pb-2 text-sm font-medium transition-all ${
               activeSection === 'Transactions'
-                ? 'border-b-2'
+                ? 'text-purple-600 border-b-2 border-purple-600'
                 : 'text-gray-500'
             }`}
-            style={activeSection === 'Transactions' ? { color: '#9277DC', borderColor: '#9277DC' } : {}}
           >
             Transactions
           </button>
@@ -223,10 +222,9 @@ const TransactionManagement = () => {
             onClick={() => setActiveSection('Categories')}
             className={`pb-2 text-sm font-medium transition-all ${
               activeSection === 'Categories'
-                ? 'border-b-2'
+                ? 'text-purple-600 border-b-2 border-purple-600'
                 : 'text-gray-500'
             }`}
-            style={activeSection === 'Categories' ? { color: '#9277DC', borderColor: '#9277DC' } : {}}
           >
             Categories
           </button>
@@ -236,12 +234,11 @@ const TransactionManagement = () => {
       {/* Filter Icon and Add Transaction Button */}
       <div className="px-4 mt-4 flex items-center justify-between gap-3">
         <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors flex-shrink-0">
-          <Icon name="SlidersHorizontal" size={20} style={{ color: '#9277DC' }} />
+          <Icon name="SlidersHorizontal" size={20} className="text-purple-600" />
         </button>
         <button
           onClick={() => setIsAddModalOpen(true)}
-          className="text-white px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-1.5 hover:opacity-90 transition-all whitespace-nowrap"
-          style={{ backgroundColor: '#9277DC' }}
+          className="bg-gradient-to-r from-purple-600 to-purple-700 text-white px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-1.5 hover:from-purple-700 hover:to-purple-800 transition-all whitespace-nowrap"
         >
           <Icon name="Plus" size={14} />
           Add Transaction
