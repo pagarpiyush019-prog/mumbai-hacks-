@@ -17,6 +17,7 @@ import Advisor from './pages/advisor';
 import PaperTrading from './pages/paper-trading';
 import InvestmentQuiz from './pages/investment-quiz';
 import AdvisorDashboard from './pages/advisor-dashboard';
+import MoreMenu from './pages/more-menu';
 import Layout from "components/Layout";
 import ProtectedRoute from "components/ProtectedRoute";
 
@@ -127,6 +128,14 @@ const Routes = () => {
             element={
               <ProtectedRoute allowedRoles={['normal_user', 'advisor']}>
                 <Layout><Profile /></Layout>
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/more-menu" 
+            element={
+              <ProtectedRoute allowedRoles={['normal_user', 'advisor']}>
+                <Layout><MoreMenu /></Layout>
               </ProtectedRoute>
             } 
           />
