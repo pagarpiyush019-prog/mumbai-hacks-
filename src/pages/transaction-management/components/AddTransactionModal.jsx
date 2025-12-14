@@ -179,11 +179,11 @@ const AddTransactionModal = ({ isOpen, onClose, onSave }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-card rounded-lg shadow-modal w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-end md:items-center justify-center z-50 p-0 md:p-4">
+      <div className="bg-white dark:bg-gray-800 rounded-t-3xl md:rounded-lg shadow-modal w-full max-w-2xl max-h-[95vh] md:max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-border">
-          <h2 className="text-xl font-semibold text-foreground">Add New Transaction</h2>
+        <div className="flex items-center justify-between p-4 md:p-6 border-b border-gray-200 dark:border-gray-700">
+          <h2 className="text-lg md:text-xl font-semibold text-gray-900 dark:text-white">Add New Transaction</h2>
           <Button
             variant="ghost"
             size="sm"
@@ -193,7 +193,7 @@ const AddTransactionModal = ({ isOpen, onClose, onSave }) => {
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-6">
+        <form onSubmit={handleSubmit} className="p-4 md:p-6 space-y-4 md:space-y-6">
           {/* Transaction Type */}
           <Select
             label="Transaction Type"
@@ -327,23 +327,35 @@ const AddTransactionModal = ({ isOpen, onClose, onSave }) => {
           </div>
 
           {/* Actions */}
-          <div className="flex items-center justify-end space-x-3 pt-4 border-t border-border">
-            <Button
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700 sticky bottom-0 bg-white dark:bg-gray-800 -mx-4 md:-mx-6 px-4 md:px-6 py-4">
+            <button
               type="button"
-              variant="ghost"
               onClick={onClose}
               disabled={isLoading}
+              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors disabled:opacity-50"
             >
               Cancel
-            </Button>
-            <Button
+            </button>
+            <button
               type="submit"
-              variant="default"
-              loading={isLoading}
-              iconName="Plus"
+              disabled={isLoading}
+              className="px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 rounded-lg transition-colors disabled:opacity-50 flex items-center gap-2"
             >
-              Add Transaction
-            </Button>
+              {isLoading ? (
+                <>
+                  <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
+                  Saving...
+                </>
+              ) : (
+                <>
+                  <Icon name="Plus" size={16} />
+                  Add Transaction
+                </>
+              )}
+            </button>
           </div>
         </form>
       </div>

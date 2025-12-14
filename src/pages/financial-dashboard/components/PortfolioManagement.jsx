@@ -349,11 +349,13 @@ const PortfolioManagement = () => {
   };
 
   const exportToPDF = () => {
-    alert('Export to PDF functionality will be implemented with a PDF generation library');
+    // Navigate to reports page for exporting
+    window.location.href = '/reports';
   };
 
   const handleAddInvestment = () => {
-    alert('Add Investment modal will open here');
+    // Navigate to transaction management to add investment
+    window.location.href = '/transaction-management?action=add';
   };
 
   if (loading) {
@@ -368,23 +370,23 @@ const PortfolioManagement = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6 px-4 md:px-0">
       {/* Header with Actions */}
-      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between">
+      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3 md:gap-0">
         <div>
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
-          <p className="text-base text-gray-600 dark:text-gray-400 mt-1">Track and optimize your investment portfolio</p>
+          <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
+          <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 mt-1">Track and optimize your investment portfolio</p>
         </div>
-        <div className="flex items-center gap-3 mt-4 lg:mt-0">
+        <div className="flex items-center gap-2 md:gap-3 mt-2 lg:mt-0">
           <button
             onClick={exportToPDF}
-            className="px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-all"
+            className="flex-1 md:flex-none px-3 md:px-5 py-2 md:py-2.5 text-xs md:text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-all"
           >
-            Export Data
+            Export
           </button>
           <button
             onClick={handleAddInvestment}
-            className="px-5 py-2.5 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-all"
+            className="flex-1 md:flex-none px-3 md:px-5 py-2 md:py-2.5 text-xs md:text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-all"
           >
             Add Investment
           </button>
@@ -392,24 +394,25 @@ const PortfolioManagement = () => {
       </div>
 
       {/* Main Tabs */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm">
-        <div className="flex border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
+        <div className="flex overflow-x-auto border-b border-gray-200 dark:border-gray-700 scrollbar-hide">
           {['overview', 'diversification'].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-6 py-4 text-base font-semibold transition-all ${
+              className={`flex-shrink-0 px-4 md:px-6 py-3 md:py-4 text-sm md:text-base font-semibold transition-all whitespace-nowrap ${
                 activeTab === tab
                   ? 'text-gray-900 dark:text-white border-b-2 border-blue-600'
                   : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
-              {tab === 'overview' ? 'Portfolio Overview' : 'Asset Allocation & Risk Analysis'}
+              <span className="hidden md:inline">{tab === 'overview' ? 'Portfolio Overview' : 'Asset Allocation & Risk Analysis'}</span>
+              <span className="md:hidden">{tab === 'overview' ? 'Overview' : 'Allocation'}</span>
             </button>
           ))}
         </div>
 
-        <div className="p-6">
+        <div className="p-4 md:p-6">
           {activeTab === 'overview' && (
             <PortfolioOverview 
               portfolioData={portfolioData}
@@ -440,28 +443,28 @@ const PortfolioManagement = () => {
 // Portfolio Overview Component
 const PortfolioOverview = ({ portfolioData, aiInsights, aiLoading, mlPrediction, mlLoading, selectedStock, setSelectedStock, activeSubTab, setActiveSubTab, generateAIInsights, generateMLPrediction }) => {
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       {/* Portfolio Dashboard Card */}
-      <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-purple-600 rounded-xl p-8 text-white shadow-lg">
-        <div className="flex items-start justify-between">
+      <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-purple-600 rounded-xl p-4 md:p-6 lg:p-8 text-white shadow-lg">
+        <div className="flex flex-col md:flex-row items-start md:items-start justify-between gap-3 md:gap-0">
           <div>
-            <h2 className="text-2xl font-bold mb-1">Portfolio Dashboard</h2>
-            <p className="text-blue-100 text-sm">Financial summary and insights</p>
+            <h2 className="text-lg md:text-xl lg:text-2xl font-bold mb-1">Portfolio Dashboard</h2>
+            <p className="text-blue-100 text-xs md:text-sm">Financial summary and insights</p>
           </div>
-          <div className="text-right">
+          <div className="text-left md:text-right">
             <p className="text-xs text-blue-100 uppercase tracking-wide mb-1">Total Portfolio Value</p>
-            <p className="text-4xl font-bold">₹{(portfolioData.totalValue / 100000).toFixed(2)}L</p>
+            <p className="text-2xl md:text-3xl lg:text-4xl font-bold">₹{(portfolioData.totalValue / 100000).toFixed(2)}L</p>
           </div>
         </div>
       </div>
 
       {/* Sub Tabs */}
-      <div className="inline-flex gap-1 bg-gray-100 dark:bg-gray-900 p-1 rounded-lg">
+      <div className="inline-flex gap-1 bg-gray-100 dark:bg-gray-900 p-1 rounded-lg w-full md:w-auto">
         {['overview', 'investments'].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveSubTab(tab)}
-            className={`px-6 py-2 text-sm font-medium capitalize rounded-md transition-all ${
+            className={`flex-1 md:flex-none px-4 md:px-6 py-2 text-xs md:text-sm font-medium capitalize rounded-md transition-all ${
               activeSubTab === tab
                 ? 'bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm'
                 : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
@@ -508,9 +511,9 @@ const OverviewSubTab = ({ portfolioData, aiInsights, aiLoading, mlPrediction, ml
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
         <SummaryCard 
           title="Bonds" 
           value={portfolioData.bonds.totalValue}
@@ -542,52 +545,55 @@ const OverviewSubTab = ({ portfolioData, aiInsights, aiLoading, mlPrediction, ml
       </div>
 
       {/* Charts Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
         {/* Asset Allocation Pie Chart */}
-        <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-          <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+          <div className="px-3 md:px-4 py-2 md:py-3 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Icon name="PieChart" size={16} className="text-gray-400" />
-              <h2 className="text-sm font-semibold text-gray-900">Asset Allocation</h2>
+              <Icon name="PieChart" size={14} className="text-gray-400 md:hidden" />
+              <Icon name="PieChart" size={16} className="text-gray-400 hidden md:block" />
+              <h2 className="text-xs md:text-sm font-semibold text-gray-900 dark:text-white">Asset Allocation</h2>
             </div>
           </div>
-          <div className="p-4">
+          <div className="p-3 md:p-4">
             <SimplePieChart data={assetAllocation} />
           </div>
         </div>
 
         {/* Investment Distribution */}
-        <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-          <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+          <div className="px-3 md:px-4 py-2 md:py-3 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Icon name="BarChart3" size={16} className="text-gray-400" />
-              <h2 className="text-sm font-semibold text-gray-900">Investment Distribution</h2>
+              <Icon name="BarChart3" size={14} className="text-gray-400 md:hidden" />
+              <Icon name="BarChart3" size={16} className="text-gray-400 hidden md:block" />
+              <h2 className="text-xs md:text-sm font-semibold text-gray-900 dark:text-white">Investment Distribution</h2>
             </div>
           </div>
-          <div className="p-4">
+          <div className="p-3 md:p-4">
             <SimpleRadarChart data={assetAllocation} />
           </div>
         </div>
       </div>
 
       {/* AI Insights */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm">
-        <div className="flex items-center justify-between mb-6">
+      <div className="bg-white dark:bg-gray-800 rounded-xl p-4 md:p-6 border border-gray-200 dark:border-gray-700 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-0 mb-4 md:mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
-              <Icon name="Sparkles" size={20} className="text-gray-600 dark:text-gray-400" />
+            <div className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
+              <Icon name="Sparkles" size={16} className="text-gray-600 dark:text-gray-400 md:hidden" />
+              <Icon name="Sparkles" size={20} className="text-gray-600 dark:text-gray-400 hidden md:block" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">AI-Powered Insights</h3>
+              <h3 className="text-base md:text-lg font-semibold text-gray-900 dark:text-white">AI-Powered Insights</h3>
               <p className="text-xs text-gray-500 dark:text-gray-400">Generated by Google Gemini & ML Model</p>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 md:gap-3 w-full md:w-auto">
             <select
               value={selectedStock ? `${selectedStock.category}-${selectedStock.id}` : 'portfolio'}
               onChange={handleStockChange}
               disabled={mlLoading}
-              className="px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white disabled:opacity-50"
+              className="flex-1 md:flex-none px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white disabled:opacity-50"
             >
               <option value="portfolio">Full Portfolio</option>
               <optgroup label="Bonds">
@@ -617,10 +623,11 @@ const OverviewSubTab = ({ portfolioData, aiInsights, aiLoading, mlPrediction, ml
                 generateMLPrediction(portfolioData, selectedStock);
               }}
               disabled={aiLoading || mlLoading}
-              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-3 md:px-4 py-1.5 md:py-2 text-xs md:text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Icon name="RefreshCw" size={16} className={`inline mr-1 ${(aiLoading || mlLoading) ? 'animate-spin' : ''}`} />
-              Refresh
+              <Icon name="RefreshCw" size={14} className={`inline mr-1 ${(aiLoading || mlLoading) ? 'animate-spin' : ''} md:hidden`} />
+              <Icon name="RefreshCw" size={16} className={`inline mr-1 ${(aiLoading || mlLoading) ? 'animate-spin' : ''} hidden md:inline`} />
+              <span className="hidden md:inline">Refresh</span>
             </button>
           </div>
         </div>
@@ -810,62 +817,66 @@ const BudgetSubTab = ({ portfolioData }) => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       {/* Budget Header with Edit Button */}
       <div className="flex justify-between items-center">
-        <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Budget Management</h3>
+        <h3 className="text-base md:text-lg font-semibold text-slate-900 dark:text-white">Budget Management</h3>
         <button
           onClick={handleEditBudget}
-          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md hover:shadow-lg"
+          className="flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg md:rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md hover:shadow-lg text-xs md:text-sm"
         >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-3 h-3 md:w-4 md:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
           </svg>
-          Edit Budget
+          <span className="hidden md:inline">Edit Budget</span>
+          <span className="md:hidden">Edit</span>
         </button>
       </div>
 
       {/* Budget Overview Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-xl p-4 border border-green-100 dark:border-green-700">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+        <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-lg md:rounded-xl p-3 md:p-4 border border-green-100 dark:border-green-700">
           <div className="flex items-center justify-between mb-2">
             <p className="text-xs font-bold text-green-700 dark:text-green-300 uppercase">Monthly Income</p>
-            <div className="w-8 h-8 rounded-lg bg-green-100 dark:bg-green-800/30 text-green-600 dark:text-green-400 flex items-center justify-center">
-              <Icon name="TrendingUp" size={18} />
+            <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-green-100 dark:bg-green-800/30 text-green-600 dark:text-green-400 flex items-center justify-center">
+              <Icon name="TrendingUp" size={16} className="md:hidden" />
+              <Icon name="TrendingUp" size={18} className="hidden md:block" />
             </div>
           </div>
           <div>
-            <p className="text-2xl font-bold text-gray-900 dark:text-white mb-1">₹{(budget.monthlyIncome / 1000).toFixed(0)}K</p>
+            <p className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-1">₹{(budget.monthlyIncome / 1000).toFixed(0)}K</p>
             <span className="text-xs font-bold text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/50 px-2 py-1 rounded-md">
               Income Source
             </span>
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-red-50 to-rose-50 dark:from-red-900/20 dark:to-rose-900/20 rounded-xl p-4 border border-red-100 dark:border-red-700">
+        <div className="bg-gradient-to-br from-red-50 to-rose-50 dark:from-red-900/20 dark:to-rose-900/20 rounded-lg md:rounded-xl p-3 md:p-4 border border-red-100 dark:border-red-700">
           <div className="flex items-center justify-between mb-2">
             <p className="text-xs font-bold text-red-700 dark:text-red-300 uppercase">Monthly Expenses</p>
-            <div className="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-800/30 text-red-600 dark:text-red-400 flex items-center justify-center">
-              <Icon name="TrendingDown" size={18} />
+            <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-red-100 dark:bg-red-800/30 text-red-600 dark:text-red-400 flex items-center justify-center">
+              <Icon name="TrendingDown" size={16} className="md:hidden" />
+              <Icon name="TrendingDown" size={18} className="hidden md:block" />
             </div>
           </div>
           <div>
-            <p className="text-2xl font-bold text-gray-900 dark:text-white mb-1">₹{(budget.monthlyExpenses / 1000).toFixed(0)}K</p>
+            <p className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-1">₹{(budget.monthlyExpenses / 1000).toFixed(0)}K</p>
             <span className="text-xs font-bold text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-900/50 px-2 py-1 rounded-md">
               {utilizationPercentage.toFixed(0)}% of Income
             </span>
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl p-4 border border-blue-100 dark:border-blue-700">
+        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg md:rounded-xl p-3 md:p-4 border border-blue-100 dark:border-blue-700">
           <div className="flex items-center justify-between mb-2">
             <p className="text-xs font-bold text-blue-700 dark:text-blue-300 uppercase">Monthly Savings</p>
-            <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-800/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-              <Icon name="PiggyBank" size={18} />
+            <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-blue-100 dark:bg-blue-800/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+              <Icon name="PiggyBank" size={16} className="md:hidden" />
+              <Icon name="PiggyBank" size={18} className="hidden md:block" />
             </div>
           </div>
           <div>
-            <p className="text-2xl font-bold text-gray-900 dark:text-white mb-1">₹{(budget.monthlySavings / 1000).toFixed(0)}K</p>
+            <p className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-1">₹{(budget.monthlySavings / 1000).toFixed(0)}K</p>
             <span className="text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/50 px-2 py-1 rounded-md">
               {((budget.monthlySavings / budget.monthlyIncome) * 100).toFixed(0)}% Savings Rate
             </span>
@@ -874,16 +885,17 @@ const BudgetSubTab = ({ portfolioData }) => {
       </div>
 
       {/* Budget Utilization Chart */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm">
+      <div className="bg-white dark:bg-gray-800 rounded-xl md:rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm">
         {/* Header */}
-        <div className="bg-gradient-to-r from-purple-600 to-indigo-600 px-5 py-3.5 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-white/20 text-white flex items-center justify-center">
-              <Icon name="PieChart" size={20} />
+        <div className="bg-gradient-to-r from-purple-600 to-indigo-600 px-3 md:px-5 py-2.5 md:py-3.5 flex items-center justify-between">
+          <div className="flex items-center gap-2 md:gap-2.5">
+            <div className="w-7 h-7 md:w-9 md:h-9 rounded-lg bg-white/20 text-white flex items-center justify-center">
+              <Icon name="PieChart" size={16} className="md:hidden" />
+              <Icon name="PieChart" size={20} className="hidden md:block" />
             </div>
-            <h3 className="text-lg font-bold text-white">Category Breakdown</h3>
+            <h3 className="text-base md:text-lg font-bold text-white">Category Breakdown</h3>
           </div>
-          <div className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
+          <div className={`px-2 md:px-3 py-1 md:py-1.5 rounded-lg text-xs font-bold ${
             utilizationPercentage > 90 ? 'bg-red-500 text-white' :
             utilizationPercentage > 75 ? 'bg-amber-500 text-white' :
             'bg-green-500 text-white'
@@ -892,7 +904,7 @@ const BudgetSubTab = ({ portfolioData }) => {
           </div>
         </div>
         
-        <div className="p-4 space-y-3">
+        <div className="p-3 md:p-4 space-y-3">
           {/* Overall Health */}
           <div className="bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 rounded-xl p-3.5 border border-purple-100 dark:border-purple-800">
             <div className="flex items-center justify-between mb-2.5">
@@ -914,23 +926,51 @@ const BudgetSubTab = ({ portfolioData }) => {
           </div>
           
           {/* Categories */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
             {budget.categories.map((category, idx) => {
               const categoryPercentage = (category.spent / (category.allocated || category.spent)) * 100;
               const isOverBudget = category.spent > category.allocated;
+              const categoryColors = [
+                { bg: 'from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20', border: 'border-purple-200 dark:border-purple-700', text: 'text-purple-700 dark:text-purple-300', accent: 'text-purple-900 dark:text-purple-100' },
+                { bg: 'from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-pink-800/20', border: 'border-pink-200 dark:border-pink-700', text: 'text-pink-700 dark:text-pink-300', accent: 'text-pink-900 dark:text-pink-100' },
+                { bg: 'from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20', border: 'border-blue-200 dark:border-blue-700', text: 'text-blue-700 dark:text-blue-300', accent: 'text-blue-900 dark:text-blue-100' },
+                { bg: 'from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20', border: 'border-green-200 dark:border-green-700', text: 'text-green-700 dark:text-green-300', accent: 'text-green-900 dark:text-green-100' },
+                { bg: 'from-amber-50 to-amber-100 dark:from-amber-900/20 dark:to-amber-800/20', border: 'border-amber-200 dark:border-amber-700', text: 'text-amber-700 dark:text-amber-300', accent: 'text-amber-900 dark:text-amber-100' },
+                { bg: 'from-indigo-50 to-indigo-100 dark:from-indigo-900/20 dark:to-indigo-800/20', border: 'border-indigo-200 dark:border-indigo-700', text: 'text-indigo-700 dark:text-indigo-300', accent: 'text-indigo-900 dark:text-indigo-100' },
+              ];
+              const colorScheme = categoryColors[idx % categoryColors.length];
               
               return (
                 <div 
                   key={idx} 
-                  className="bg-gradient-to-br from-white to-gray-50 dark:from-gray-800/50 dark:to-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl p-3 hover:shadow-md hover:border-purple-300 dark:hover:border-purple-600 transition-all"
+                  className={`bg-gradient-to-br ${isOverBudget ? 'from-red-50 to-rose-50 dark:from-red-900/20 dark:to-rose-900/20 border-red-300 dark:border-red-700' : colorScheme.bg + ' ' + colorScheme.border} border rounded-xl p-4 hover:shadow-lg transition-all`}
                 >
-                  <h4 className="text-xs font-bold text-gray-900 dark:text-white mb-1.5">{category.name}</h4>
-                  <p className={`text-lg font-bold mb-0.5 ${isOverBudget ? 'text-red-600 dark:text-red-400' : 'text-gray-900 dark:text-white'}`}>
-                    ₹{(category.spent / 1000).toFixed(1)}K
-                  </p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">of ₹{(category.allocated / 1000).toFixed(0)}K</p>
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex-1">
+                      <h4 className={`text-sm font-bold mb-1 ${isOverBudget ? 'text-red-900 dark:text-red-200' : colorScheme.accent}`}>
+                        {category.name}
+                      </h4>
+                      <p className="text-xs text-gray-600 dark:text-gray-400">
+                        Budget: ₹{(category.allocated / 1000).toFixed(0)}K
+                      </p>
+                    </div>
+                    <div className={`w-10 h-10 rounded-lg ${isOverBudget ? 'bg-red-100 dark:bg-red-900/30' : 'bg-white/50 dark:bg-gray-800/50'} flex items-center justify-center shadow-sm`}>
+                      <span className={`text-lg font-bold ${isOverBudget ? 'text-red-600 dark:text-red-400' : colorScheme.text}`}>
+                        {categoryPercentage.toFixed(0)}%
+                      </span>
+                    </div>
+                  </div>
                   
-                  <div className="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                  <div className="mb-3">
+                    <div className="flex items-baseline justify-between mb-1">
+                      <span className="text-xs text-gray-600 dark:text-gray-400">Spent</span>
+                      <span className={`text-xl font-bold ${isOverBudget ? 'text-red-600 dark:text-red-400' : 'text-gray-900 dark:text-white'}`}>
+                        ₹{(category.spent / 1000).toFixed(1)}K
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <div className="w-full h-2 bg-white dark:bg-gray-800 rounded-full overflow-hidden shadow-inner">
                     <div 
                       className={`h-full rounded-full transition-all duration-500 ${
                         isOverBudget 
@@ -942,8 +982,19 @@ const BudgetSubTab = ({ portfolioData }) => {
                   </div>
                   
                   {isOverBudget && (
-                    <p className="text-xs text-red-600 dark:text-red-400 font-medium mt-1.5">
-                      ⚠️ +₹{((category.spent - category.allocated) / 1000).toFixed(1)}K
+                    <div className="mt-3 flex items-center gap-1.5 text-red-600 dark:text-red-400">
+                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd"/>
+                      </svg>
+                      <span className="text-xs font-bold">
+                        Over by ₹{((category.spent - category.allocated) / 1000).toFixed(1)}K
+                      </span>
+                    </div>
+                  )}
+                  
+                  {!isOverBudget && categoryPercentage < 100 && (
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
+                      ₹{((category.allocated - category.spent) / 1000).toFixed(1)}K remaining
                     </p>
                   )}
                 </div>
@@ -954,10 +1005,11 @@ const BudgetSubTab = ({ portfolioData }) => {
       </div>
 
       {/* Budget Allocation Pie Chart & Table */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
-          <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-            <Icon name="DollarSign" size={20} className="text-purple-600" />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+        <div className="bg-white dark:bg-gray-800 rounded-xl md:rounded-2xl p-4 md:p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
+          <h3 className="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-4 md:mb-6 flex items-center gap-2">
+            <Icon name="DollarSign" size={18} className="text-purple-600 md:hidden" />
+            <Icon name="DollarSign" size={20} className="text-purple-600 hidden md:block" />
             Budget Allocation
           </h3>
           <SimplePieChart data={budget.categories.map(c => ({
@@ -967,39 +1019,40 @@ const BudgetSubTab = ({ portfolioData }) => {
           }))} />
         </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm">
-          <div className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 px-6 py-4 border-b border-indigo-100 dark:border-indigo-700">
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-              <Icon name="List" size={20} className="text-indigo-600" />
+        <div className="bg-white dark:bg-gray-800 rounded-xl md:rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm">
+          <div className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 px-3 md:px-6 py-3 md:py-4 border-b border-indigo-100 dark:border-indigo-700">
+            <h3 className="text-base md:text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+              <Icon name="List" size={18} className="text-indigo-600 md:hidden" />
+              <Icon name="List" size={20} className="text-indigo-600 hidden md:block" />
               Category Breakdown
             </h3>
           </div>
-          <div className="p-6">
-            <div className="overflow-x-auto -mx-6 px-6">
-              <table className="w-full text-sm">
+          <div className="p-3 md:p-6">
+            <div className="overflow-x-auto -mx-3 md:-mx-6 px-3 md:px-6">
+              <table className="w-full text-xs md:text-sm">
                 <thead>
                   <tr className="border-b border-gray-100 dark:border-gray-700">
-                    <th className="text-left px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Category</th>
-                    <th className="text-right px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Spent</th>
-                    <th className="text-right px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Share</th>
+                    <th className="text-left px-2 md:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Category</th>
+                    <th className="text-right px-2 md:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Spent</th>
+                    <th className="text-right px-2 md:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Share</th>
                   </tr>
                 </thead>
                 <tbody>
                   {budget.categories.map((category, idx) => (
                     <tr key={idx} className="border-b border-gray-50 dark:border-gray-700/50 hover:bg-gray-50 dark:hover:bg-gray-700/20 transition-colors">
-                      <td className="px-4 py-4 text-gray-900 dark:text-white font-semibold">{category.name}</td>
-                      <td className="text-right px-4 py-4 text-gray-900 dark:text-white font-bold text-base">₹{category.spent.toLocaleString()}</td>
-                      <td className="text-right px-4 py-4">
-                        <span className="text-base font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                      <td className="px-2 md:px-4 py-3 md:py-4 text-gray-900 dark:text-white font-semibold">{category.name}</td>
+                      <td className="text-right px-2 md:px-4 py-3 md:py-4 text-gray-900 dark:text-white font-bold text-sm md:text-base">₹{category.spent.toLocaleString()}</td>
+                      <td className="text-right px-2 md:px-4 py-3 md:py-4">
+                        <span className="text-sm md:text-base font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
                           {category.percentage.toFixed(1)}%
                         </span>
                       </td>
                     </tr>
                   ))}
                   <tr className="border-t-2 border-gray-200 dark:border-gray-600 font-bold">
-                    <td className="px-4 py-4 text-gray-900 dark:text-white text-base">Total</td>
-                    <td className="text-right px-4 py-4 text-gray-900 dark:text-white text-lg">₹{budget.monthlyExpenses.toLocaleString()}</td>
-                    <td className="text-right px-4 py-4 text-purple-600 dark:text-purple-400 text-base">100%</td>
+                    <td className="px-2 md:px-4 py-3 md:py-4 text-gray-900 dark:text-white text-sm md:text-base">Total</td>
+                    <td className="text-right px-2 md:px-4 py-3 md:py-4 text-gray-900 dark:text-white text-base md:text-lg">₹{budget.monthlyExpenses.toLocaleString()}</td>
+                    <td className="text-right px-2 md:px-4 py-3 md:py-4 text-purple-600 dark:text-purple-400 text-sm md:text-base">100%</td>
                   </tr>
                 </tbody>
               </table>
@@ -1010,30 +1063,30 @@ const BudgetSubTab = ({ portfolioData }) => {
 
       {/* Budget Edit Modal */}
       {showEditModal && editingBudget && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="sticky top-0 bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 rounded-t-2xl z-10">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-3 md:p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl md:rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="sticky top-0 bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-4 md:p-6 rounded-t-xl md:rounded-t-2xl z-10">
               <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold">Edit Budget</h2>
+                <h2 className="text-xl md:text-2xl font-bold">Edit Budget</h2>
                 <button
                   onClick={() => setShowEditModal(false)}
-                  className="text-white hover:bg-white/20 rounded-lg p-2 transition-colors"
+                  className="text-white hover:bg-white/20 rounded-lg p-1.5 md:p-2 transition-colors"
                 >
-                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
               </div>
             </div>
 
-            <div className="p-6 space-y-6">
+            <div className="p-4 md:p-6 space-y-4 md:space-y-6">
               {/* Income Input */}
               <div>
-                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-xs md:text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Monthly Income
                 </label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-lg">₹</span>
+                  <span className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 text-gray-500 text-base md:text-lg">₹</span>
                   <input
                     type="number"
                     value={editingBudget.monthlyIncome}
@@ -1043,7 +1096,7 @@ const BudgetSubTab = ({ portfolioData }) => {
                       updated.monthlySavings = updated.monthlyIncome - updated.monthlyExpenses;
                       setEditingBudget(updated);
                     }}
-                    className="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                    className="w-full pl-8 md:pl-10 pr-3 md:pr-4 py-2.5 md:py-3 text-sm md:text-base border border-gray-300 dark:border-gray-600 rounded-lg md:rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
                     placeholder="Enter monthly income"
                   />
                 </div>
@@ -1051,23 +1104,23 @@ const BudgetSubTab = ({ portfolioData }) => {
 
               {/* Category Allocations */}
               <div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Expense Categories</h3>
-                <div className="space-y-4">
+                <h3 className="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-3 md:mb-4">Expense Categories</h3>
+                <div className="space-y-3 md:space-y-4">
                   {editingBudget.categories.map((category, index) => (
-                    <div key={index} className="bg-gray-50 dark:bg-gray-700/30 rounded-xl p-4">
-                      <h4 className="font-semibold text-gray-900 dark:text-white mb-3">{category.name}</h4>
-                      <div className="grid grid-cols-2 gap-4">
+                    <div key={index} className="bg-gray-50 dark:bg-gray-700/30 rounded-lg md:rounded-xl p-3 md:p-4">
+                      <h4 className="text-sm md:text-base font-semibold text-gray-900 dark:text-white mb-2 md:mb-3">{category.name}</h4>
+                      <div className="grid grid-cols-2 gap-3 md:gap-4">
                         <div>
                           <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
                             Allocated
                           </label>
                           <div className="relative">
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₹</span>
+                            <span className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">₹</span>
                             <input
                               type="number"
                               value={category.allocated}
                               onChange={(e) => handleCategoryChange(index, 'allocated', e.target.value)}
-                              className="w-full pl-8 pr-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-sm"
+                              className="w-full pl-6 md:pl-8 pr-2 md:pr-3 py-1.5 md:py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-xs md:text-sm"
                             />
                           </div>
                         </div>
@@ -1076,12 +1129,12 @@ const BudgetSubTab = ({ portfolioData }) => {
                             Spent
                           </label>
                           <div className="relative">
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₹</span>
+                            <span className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">₹</span>
                             <input
                               type="number"
                               value={category.spent}
                               onChange={(e) => handleCategoryChange(index, 'spent', e.target.value)}
-                              className="w-full pl-8 pr-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-sm"
+                              className="w-full pl-6 md:pl-8 pr-2 md:pr-3 py-1.5 md:py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-xs md:text-sm"
                             />
                           </div>
                         </div>
@@ -1099,9 +1152,9 @@ const BudgetSubTab = ({ portfolioData }) => {
               </div>
 
               {/* Summary */}
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl p-4 border border-blue-100 dark:border-blue-700">
-                <h3 className="font-bold text-gray-900 dark:text-white mb-3">Budget Summary</h3>
-                <div className="space-y-2 text-sm">
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg md:rounded-xl p-3 md:p-4 border border-blue-100 dark:border-blue-700">
+                <h3 className="text-sm md:text-base font-bold text-gray-900 dark:text-white mb-2 md:mb-3">Budget Summary</h3>
+                <div className="space-y-2 text-xs md:text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-700 dark:text-gray-300">Total Income:</span>
                     <span className="font-bold text-gray-900 dark:text-white">₹{editingBudget.monthlyIncome.toLocaleString()}</span>
@@ -1120,16 +1173,16 @@ const BudgetSubTab = ({ portfolioData }) => {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex gap-3 pt-4">
+              <div className="flex gap-2 md:gap-3 pt-2 md:pt-4">
                 <button
                   onClick={() => setShowEditModal(false)}
-                  className="flex-1 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors font-semibold"
+                  className="flex-1 px-4 md:px-6 py-2 md:py-3 text-sm md:text-base border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg md:rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSaveBudget}
-                  className="flex-1 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md hover:shadow-lg font-semibold"
+                  className="flex-1 px-4 md:px-6 py-2 md:py-3 text-sm md:text-base bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg md:rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md hover:shadow-lg font-semibold"
                 >
                   Save Budget
                 </button>
@@ -1444,48 +1497,53 @@ const DiversificationAnalysis = ({ portfolioData, aiInsights }) => {
   const lowRiskPercent = ((lowRiskValue / totalValue) * 100).toFixed(0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       {/* Asset Allocation Breakdown */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
-        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-5 flex items-center gap-2">
-          <Icon name="PieChart" size={22} className="text-blue-600" />
+      <div className="bg-white dark:bg-gray-800 rounded-xl md:rounded-2xl p-4 md:p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
+        <h3 className="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-4 md:mb-5 flex items-center gap-2">
+          <Icon name="PieChart" size={18} className="text-blue-600 md:hidden" />
+          <Icon name="PieChart" size={22} className="text-blue-600 hidden md:block" />
           Asset Allocation Breakdown
         </h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-xl p-4 border border-purple-200 dark:border-purple-700">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+          <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-lg md:rounded-xl p-3 md:p-4 border border-purple-200 dark:border-purple-700">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-semibold text-purple-700 dark:text-purple-300">Bonds</span>
-              <Icon name="Shield" size={18} className="text-purple-600" />
+              <span className="text-xs md:text-sm font-semibold text-purple-700 dark:text-purple-300">Bonds</span>
+              <Icon name="Shield" size={16} className="text-purple-600 md:hidden" />
+              <Icon name="Shield" size={18} className="text-purple-600 hidden md:block" />
             </div>
-            <p className="text-3xl font-bold text-purple-900 dark:text-purple-100">{bondPercentage}%</p>
+            <p className="text-2xl md:text-3xl font-bold text-purple-900 dark:text-purple-100">{bondPercentage}%</p>
             <p className="text-xs text-purple-600 dark:text-purple-400 mt-1">₹{(bonds.totalValue / 100000).toFixed(2)}L</p>
           </div>
           
-          <div className="bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-pink-800/20 rounded-xl p-4 border border-pink-200 dark:border-pink-700">
+          <div className="bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-pink-800/20 rounded-lg md:rounded-xl p-3 md:p-4 border border-pink-200 dark:border-pink-700">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-semibold text-pink-700 dark:text-pink-300">Mutual Funds</span>
-              <Icon name="TrendingUp" size={18} className="text-pink-600" />
+              <span className="text-xs md:text-sm font-semibold text-pink-700 dark:text-pink-300">Mutual Funds</span>
+              <Icon name="TrendingUp" size={16} className="text-pink-600 md:hidden" />
+              <Icon name="TrendingUp" size={18} className="text-pink-600 hidden md:block" />
             </div>
-            <p className="text-3xl font-bold text-pink-900 dark:text-pink-100">{mfPercentage}%</p>
+            <p className="text-2xl md:text-3xl font-bold text-pink-900 dark:text-pink-100">{mfPercentage}%</p>
             <p className="text-xs text-pink-600 dark:text-pink-400 mt-1">₹{(mutualFunds.totalValue / 100000).toFixed(2)}L</p>
           </div>
           
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-900/20 dark:to-amber-800/20 rounded-xl p-4 border border-amber-200 dark:border-amber-700">
+          <div className="bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-900/20 dark:to-amber-800/20 rounded-lg md:rounded-xl p-3 md:p-4 border border-amber-200 dark:border-amber-700">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-semibold text-amber-700 dark:text-amber-300">SIPs</span>
-              <Icon name="Repeat" size={18} className="text-amber-600" />
+              <span className="text-xs md:text-sm font-semibold text-amber-700 dark:text-amber-300">SIPs</span>
+              <Icon name="Repeat" size={16} className="text-amber-600 md:hidden" />
+              <Icon name="Repeat" size={18} className="text-amber-600 hidden md:block" />
             </div>
-            <p className="text-3xl font-bold text-amber-900 dark:text-amber-100">{sipPercentage}%</p>
+            <p className="text-2xl md:text-3xl font-bold text-amber-900 dark:text-amber-100">{sipPercentage}%</p>
             <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">₹{(sips.totalValue / 100000).toFixed(2)}L</p>
           </div>
           
           {gold && gold.totalValue > 0 && (
-            <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/20 dark:to-yellow-800/20 rounded-xl p-4 border border-yellow-200 dark:border-yellow-700">
+            <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/20 dark:to-yellow-800/20 rounded-lg md:rounded-xl p-3 md:p-4 border border-yellow-200 dark:border-yellow-700">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-semibold text-yellow-700 dark:text-yellow-300">Gold</span>
-                <Icon name="Award" size={18} className="text-yellow-600" />
+                <span className="text-xs md:text-sm font-semibold text-yellow-700 dark:text-yellow-300">Gold</span>
+                <Icon name="Award" size={16} className="text-yellow-600 md:hidden" />
+                <Icon name="Award" size={18} className="text-yellow-600 hidden md:block" />
               </div>
-              <p className="text-3xl font-bold text-yellow-900 dark:text-yellow-100">{goldPercentage}%</p>
+              <p className="text-2xl md:text-3xl font-bold text-yellow-900 dark:text-yellow-100">{goldPercentage}%</p>
               <p className="text-xs text-yellow-600 dark:text-yellow-400 mt-1">₹{(gold.totalValue / 100000).toFixed(2)}L</p>
             </div>
           )}
@@ -1493,74 +1551,78 @@ const DiversificationAnalysis = ({ portfolioData, aiInsights }) => {
       </div>
 
       {/* Risk Assessment */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
-        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-5 flex items-center gap-2">
-          <Icon name="AlertTriangle" size={22} className="text-orange-600" />
+      <div className="bg-white dark:bg-gray-800 rounded-xl md:rounded-2xl p-4 md:p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
+        <h3 className="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-4 md:mb-5 flex items-center gap-2">
+          <Icon name="AlertTriangle" size={18} className="text-orange-600 md:hidden" />
+          <Icon name="AlertTriangle" size={22} className="text-orange-600 hidden md:block" />
           Risk Assessment
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
           {/* High Risk Card */}
-          <div className="bg-gradient-to-br from-red-50 to-rose-50 dark:from-red-900/20 dark:to-rose-900/20 rounded-xl p-5 border border-red-200 dark:border-red-800 hover:shadow-lg transition-shadow">
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-                <Icon name="AlertCircle" size={20} className="text-red-600" />
+          <div className="bg-gradient-to-br from-red-50 to-rose-50 dark:from-red-900/20 dark:to-rose-900/20 rounded-lg md:rounded-xl p-4 md:p-5 border border-red-200 dark:border-red-800 hover:shadow-lg transition-shadow">
+            <div className="flex items-center justify-between mb-2 md:mb-3">
+              <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+                <Icon name="AlertCircle" size={18} className="text-red-600 md:hidden" />
+                <Icon name="AlertCircle" size={20} className="text-red-600 hidden md:block" />
               </div>
-              <div className={`px-3 py-1 rounded-full text-xs font-bold ${
+              <div className={`px-2 md:px-3 py-1 rounded-full text-xs font-bold ${
                 parseFloat(highRiskPercent) > 40 ? 'bg-red-500 text-white' : 
                 'bg-red-200 dark:bg-red-800 text-red-700 dark:text-red-300'
               }`}>
                 {parseFloat(highRiskPercent) > 40 ? 'Alert' : 'Caution'}
               </div>
             </div>
-            <h4 className="text-sm font-bold text-red-900 dark:text-red-200 mb-2">High Risk</h4>
-            <p className="text-3xl font-bold text-red-600 dark:text-red-400 mb-2">{highRiskPercent}%</p>
-            <div className="flex items-center justify-between text-xs text-red-700 dark:text-red-300 mb-3">
+            <h4 className="text-xs md:text-sm font-bold text-red-900 dark:text-red-200 mb-2">High Risk</h4>
+            <p className="text-2xl md:text-3xl font-bold text-red-600 dark:text-red-400 mb-2">{highRiskPercent}%</p>
+            <div className="flex items-center justify-between text-xs text-red-700 dark:text-red-300 mb-2 md:mb-3">
               <span>{highRiskAssets.length} assets</span>
               <span>₹{(highRiskValue / 100000).toFixed(2)}L</span>
             </div>
-            <div className="w-full h-2 bg-red-200 dark:bg-red-900/40 rounded-full overflow-hidden">
+            <div className="w-full h-1.5 md:h-2 bg-red-200 dark:bg-red-900/40 rounded-full overflow-hidden">
               <div className="h-full bg-gradient-to-r from-red-500 to-red-600 rounded-full transition-all duration-500" style={{ width: `${highRiskPercent}%` }} />
             </div>
           </div>
 
           {/* Medium Risk Card */}
-          <div className="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-xl p-5 border border-amber-200 dark:border-amber-800 hover:shadow-lg transition-shadow">
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center">
-                <Icon name="TrendingUp" size={20} className="text-amber-600" />
+          <div className="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-lg md:rounded-xl p-4 md:p-5 border border-amber-200 dark:border-amber-800 hover:shadow-lg transition-shadow">
+            <div className="flex items-center justify-between mb-2 md:mb-3">
+              <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center">
+                <Icon name="TrendingUp" size={18} className="text-amber-600 md:hidden" />
+                <Icon name="TrendingUp" size={20} className="text-amber-600 hidden md:block" />
               </div>
-              <div className="px-3 py-1 rounded-full text-xs font-bold bg-amber-200 dark:bg-amber-800 text-amber-700 dark:text-amber-300">
+              <div className="px-2 md:px-3 py-1 rounded-full text-xs font-bold bg-amber-200 dark:bg-amber-800 text-amber-700 dark:text-amber-300">
                 Balanced
               </div>
             </div>
-            <h4 className="text-sm font-bold text-amber-900 dark:text-amber-200 mb-2">Medium Risk</h4>
-            <p className="text-3xl font-bold text-amber-600 dark:text-amber-400 mb-2">{mediumRiskPercent}%</p>
-            <div className="flex items-center justify-between text-xs text-amber-700 dark:text-amber-300 mb-3">
+            <h4 className="text-xs md:text-sm font-bold text-amber-900 dark:text-amber-200 mb-2">Medium Risk</h4>
+            <p className="text-2xl md:text-3xl font-bold text-amber-600 dark:text-amber-400 mb-2">{mediumRiskPercent}%</p>
+            <div className="flex items-center justify-between text-xs text-amber-700 dark:text-amber-300 mb-2 md:mb-3">
               <span>{mediumRiskAssets.length} assets</span>
               <span>₹{(mediumRiskValue / 100000).toFixed(2)}L</span>
             </div>
-            <div className="w-full h-2 bg-amber-200 dark:bg-amber-900/40 rounded-full overflow-hidden">
+            <div className="w-full h-1.5 md:h-2 bg-amber-200 dark:bg-amber-900/40 rounded-full overflow-hidden">
               <div className="h-full bg-gradient-to-r from-amber-500 to-amber-600 rounded-full transition-all duration-500" style={{ width: `${mediumRiskPercent}%` }} />
             </div>
           </div>
 
           {/* Low Risk Card */}
-          <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-xl p-5 border border-green-200 dark:border-green-800 hover:shadow-lg transition-shadow">
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-                <Icon name="Shield" size={20} className="text-green-600" />
+          <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-lg md:rounded-xl p-4 md:p-5 border border-green-200 dark:border-green-800 hover:shadow-lg transition-shadow">
+            <div className="flex items-center justify-between mb-2 md:mb-3">
+              <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                <Icon name="Shield" size={18} className="text-green-600 md:hidden" />
+                <Icon name="Shield" size={20} className="text-green-600 hidden md:block" />
               </div>
-              <div className="px-3 py-1 rounded-full text-xs font-bold bg-green-200 dark:bg-green-800 text-green-700 dark:text-green-300">
+              <div className="px-2 md:px-3 py-1 rounded-full text-xs font-bold bg-green-200 dark:bg-green-800 text-green-700 dark:text-green-300">
                 Safe
               </div>
             </div>
-            <h4 className="text-sm font-bold text-green-900 dark:text-green-200 mb-2">Low Risk</h4>
-            <p className="text-3xl font-bold text-green-600 dark:text-green-400 mb-2">{lowRiskPercent}%</p>
-            <div className="flex items-center justify-between text-xs text-green-700 dark:text-green-300 mb-3">
+            <h4 className="text-xs md:text-sm font-bold text-green-900 dark:text-green-200 mb-2">Low Risk</h4>
+            <p className="text-2xl md:text-3xl font-bold text-green-600 dark:text-green-400 mb-2">{lowRiskPercent}%</p>
+            <div className="flex items-center justify-between text-xs text-green-700 dark:text-green-300 mb-2 md:mb-3">
               <span>{lowRiskAssets.length} assets</span>
               <span>₹{(lowRiskValue / 100000).toFixed(2)}L</span>
             </div>
-            <div className="w-full h-2 bg-green-200 dark:bg-green-900/40 rounded-full overflow-hidden">
+            <div className="w-full h-1.5 md:h-2 bg-green-200 dark:bg-green-900/40 rounded-full overflow-hidden">
               <div className="h-full bg-gradient-to-r from-green-500 to-green-600 rounded-full transition-all duration-500" style={{ width: `${lowRiskPercent}%` }} />
             </div>
           </div>
@@ -1578,15 +1640,17 @@ const DiversificationAnalysis = ({ portfolioData, aiInsights }) => {
 // Helper Components
 const SummaryCard = ({ title, value, count, icon, color }) => {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm">
-      <h3 className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-4">{title}</h3>
+    <div className="bg-white dark:bg-gray-800 rounded-xl p-3 md:p-4 lg:p-6 border border-gray-200 dark:border-gray-700 shadow-sm">
+      <h3 className="text-xs md:text-sm font-medium text-gray-600 dark:text-gray-400 mb-2 md:mb-4">{title}</h3>
       <div className="flex items-end justify-between">
         <div>
-          <p className="text-3xl font-bold text-gray-900 dark:text-white mb-1">₹{(value / 100000).toFixed(2)}L</p>
-          <p className="text-xs text-gray-500 dark:text-gray-400">{count} active {title.toLowerCase()}</p>
+          <p className="text-lg md:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-1">₹{(value / 100000).toFixed(2)}L</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">{count} active</p>
         </div>
-        <div className="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 flex items-center justify-center">
-          <Icon name={icon} size={24} />
+        <div className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 flex items-center justify-center">
+          <Icon name={icon} size={16} className="md:hidden" />
+          <Icon name={icon} size={20} className="hidden md:block lg:hidden" />
+          <Icon name={icon} size={24} className="hidden lg:block" />
         </div>
       </div>
     </div>
@@ -1602,51 +1666,53 @@ const InvestmentSection = ({ title, icon, color, items, total, type }) => {
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow">
-      <div className={`px-6 py-4 border-b border-gray-100 dark:border-gray-700 ${iconColors[color]}`}>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className={`w-11 h-11 rounded-xl border flex items-center justify-center shadow-sm ${iconColors[color]}`}>
-              <Icon name={icon} size={22} />
+    <div className="bg-white dark:bg-gray-800 rounded-xl md:rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow">
+      <div className={`px-3 md:px-4 lg:px-6 py-3 md:py-4 border-b border-gray-100 dark:border-gray-700 ${iconColors[color]}`}>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 md:gap-3">
+            <div className={`w-8 h-8 md:w-10 md:h-10 lg:w-11 lg:h-11 rounded-lg md:rounded-xl border flex items-center justify-center shadow-sm ${iconColors[color]}`}>
+              <Icon name={icon} size={16} className="md:hidden" />
+              <Icon name={icon} size={20} className="hidden md:block lg:hidden" />
+              <Icon name={icon} size={22} className="hidden lg:block" />
             </div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white">{title}</h3>
+            <h3 className="text-base md:text-lg lg:text-xl font-bold text-gray-900 dark:text-white">{title}</h3>
           </div>
           <div className="text-right">
-            <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Value</p>
-            <p className="text-xl font-bold text-gray-900 dark:text-white">₹{(total / 100000).toFixed(2)}L</p>
+            <p className="text-xs md:text-sm font-medium text-gray-500 dark:text-gray-400">Total Value</p>
+            <p className="text-base md:text-lg lg:text-xl font-bold text-gray-900 dark:text-white">₹{(total / 100000).toFixed(2)}L</p>
           </div>
         </div>
       </div>
       
-      <div className="p-6">
-        <div className="overflow-x-auto -mx-6 px-6">
-          <table className="w-full text-sm">
+      <div className="p-3 md:p-4 lg:p-6">
+        <div className="overflow-x-auto -mx-3 md:-mx-4 lg:-mx-6 px-3 md:px-4 lg:px-6">
+          <table className="w-full text-xs md:text-sm">
             <thead>
               <tr className="border-b border-gray-100 dark:border-gray-700">
-                <th className="text-left px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Name</th>
-                <th className="text-right px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Amount</th>
+                <th className="text-left px-2 md:px-3 lg:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Name</th>
+                <th className="text-right px-2 md:px-3 lg:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Amount</th>
               {type === 'bonds' && (
                 <>
-                  <th className="text-right px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Interest</th>
-                  <th className="text-center px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Rating</th>
+                  <th className="text-right px-2 md:px-3 lg:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Interest</th>
+                  <th className="text-center px-2 md:px-3 lg:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider hidden md:table-cell">Rating</th>
                 </>
               )}
               {type === 'mutualFunds' && (
                 <>
-                  <th className="text-right px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Returns</th>
-                  <th className="text-center px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Risk</th>
+                  <th className="text-right px-2 md:px-3 lg:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Returns</th>
+                  <th className="text-center px-2 md:px-3 lg:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider hidden md:table-cell">Risk</th>
                 </>
               )}
               {type === 'sips' && (
                 <>
-                  <th className="text-right px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Monthly</th>
-                  <th className="text-right px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Returns</th>
+                  <th className="text-right px-2 md:px-3 lg:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider hidden md:table-cell">Monthly</th>
+                  <th className="text-right px-2 md:px-3 lg:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Returns</th>
                 </>
               )}
               {type === 'gold' && (
                 <>
-                  <th className="text-right px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Details</th>
-                  <th className="text-right px-4 py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Returns</th>
+                  <th className="text-right px-2 md:px-3 lg:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider hidden md:table-cell">Details</th>
+                  <th className="text-right px-2 md:px-3 lg:px-4 py-2 md:py-3 font-bold text-gray-600 dark:text-gray-400 uppercase text-xs tracking-wider">Returns</th>
                 </>
               )}
               </tr>
@@ -1654,13 +1720,13 @@ const InvestmentSection = ({ title, icon, color, items, total, type }) => {
             <tbody>
               {items.map((item, idx) => (
                 <tr key={item.id} className="border-b border-gray-50 dark:border-gray-700/50 hover:bg-gray-50 dark:hover:bg-gray-700/20 transition-colors">
-                  <td className="px-4 py-4 text-gray-900 dark:text-white font-semibold">{item.name}</td>
-                  <td className="text-right px-4 py-4 text-gray-900 dark:text-white font-bold text-base">₹{(item.amount / 1000).toFixed(0)}K</td>
+                  <td className="px-2 md:px-3 lg:px-4 py-3 md:py-4 text-gray-900 dark:text-white font-semibold">{item.name}</td>
+                  <td className="text-right px-2 md:px-3 lg:px-4 py-3 md:py-4 text-gray-900 dark:text-white font-bold text-sm md:text-base">₹{(item.amount / 1000).toFixed(0)}K</td>
                   {type === 'bonds' && (
                     <>
-                      <td className="text-right px-4 py-4 text-green-600 dark:text-green-400 font-bold text-base">{item.interestRate}%</td>
-                      <td className="text-center px-4 py-4">
-                        <span className="px-3 py-1.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded-lg">
+                      <td className="text-right px-2 md:px-3 lg:px-4 py-3 md:py-4 text-green-600 dark:text-green-400 font-bold text-sm md:text-base">{item.interestRate}%</td>
+                      <td className="text-center px-2 md:px-3 lg:px-4 py-3 md:py-4 hidden md:table-cell">
+                        <span className="px-2 md:px-3 py-1 md:py-1.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded-lg">
                           {item.rating}
                         </span>
                       </td>
@@ -1668,9 +1734,9 @@ const InvestmentSection = ({ title, icon, color, items, total, type }) => {
                   )}
                   {type === 'mutualFunds' && (
                     <>
-                      <td className="text-right px-4 py-4 text-green-600 dark:text-green-400 font-bold text-base">+{item.returns}%</td>
-                      <td className="text-center px-4 py-4">
-                        <span className={`px-3 py-1.5 text-xs font-bold rounded-lg ${
+                      <td className="text-right px-2 md:px-3 lg:px-4 py-3 md:py-4 text-green-600 dark:text-green-400 font-bold text-sm md:text-base">+{item.returns}%</td>
+                      <td className="text-center px-2 md:px-3 lg:px-4 py-3 md:py-4 hidden md:table-cell">
+                        <span className={`px-2 md:px-3 py-1 md:py-1.5 text-xs font-bold rounded-lg ${
                           item.riskLevel === 'High' ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400' :
                           item.riskLevel === 'Medium' ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400' :
                           'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
@@ -1682,8 +1748,8 @@ const InvestmentSection = ({ title, icon, color, items, total, type }) => {
                   )}
                   {type === 'sips' && (
                     <>
-                      <td className="text-right px-4 py-4 text-gray-900 dark:text-white font-semibold">₹{(item.monthlyAmount / 1000).toFixed(0)}K</td>
-                      <td className={`text-right px-4 py-4 font-bold text-base ${item.returns >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+                      <td className="text-right px-2 md:px-3 lg:px-4 py-3 md:py-4 text-gray-900 dark:text-white font-semibold text-sm md:text-base hidden md:table-cell">₹{(item.monthlyAmount / 1000).toFixed(0)}K</td>
+                      <td className={`text-right px-2 md:px-3 lg:px-4 py-3 md:py-4 font-bold text-sm md:text-base ${item.returns >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
                         {item.returns >= 0 ? '+' : ''}{item.returns.toFixed(1)}%
                       </td>
                     </>

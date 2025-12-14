@@ -261,7 +261,7 @@ const BudgetPlanning = () => {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="pb-20 pt-4 px-4 space-y-4 min-h-screen bg-gray-50">
       {/* Page Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-2">
         <div>
